@@ -9,9 +9,13 @@ import com.app.ecom.repository.ProductRepository;
 import com.app.ecom.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.jspecify.annotations.Nullable;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -49,7 +53,8 @@ public class CartService {
             cartItem.setUser(user);
             cartItem.setProduct(product);
             cartItem.setQuantity(request.getQuantity());
-            cartItem.setPrice(product.getPrice().multiply(BigDecimal.valueOf(request.getQuantity())));
+            cartItem.setPrice(product.getPrice());
+            cartItem.setTotalPrice(product.getPrice().multiply(BigDecimal.valueOf(request.getQuantity())));
             cartItemRepository.save(cartItem);
         }
         return true;
@@ -64,5 +69,19 @@ public class CartService {
             return true;
         }
         return false;
+    }
+
+    public List<CartItem> getCart(String userId) {
+        List<CartItem> cartItems =  userRepository.findById(Long.valueOf(userId))
+                .map(cartItemRepository::findByUser)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No User Found"));
+        if(cartItems.isEmpty()){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "No item in Cart");
+        }
+        return cartItems;
+    }
+
+    public void clearCart(String userId) {
+        userRepository.findById(Long.valueOf(userId)).ifPresent(cartItemRepository::deleteByUser);
     }
 }
