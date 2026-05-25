@@ -30,13 +30,24 @@ public class CartService {
     public boolean addToCart(String userId, CartItemRequest request) {
         //Look for product
         Optional<Product> productOct = productRepository.findById(request.getProductId());
-        if(productOct.isEmpty()) return false;
+        if(productOct.isEmpty()){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Product not found");
+        }
 
         Product product = productOct.get();
-        if(product.getStockQuantity() < request.getQuantity()) return false;
+
+        if(Boolean.FALSE.equals(product.getActive())){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Product is inactive can not be added to cart");
+        }
+
+        if(product.getStockQuantity() < request.getQuantity()){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Insufficient stock available");
+        }
 
         Optional<User> userOpt = userRepository.findById(Long.valueOf(userId));
-        if(userOpt.isEmpty()) return false;
+        if(userOpt.isEmpty()){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "User not found");
+        }
 
         User user = userOpt.get();
 
