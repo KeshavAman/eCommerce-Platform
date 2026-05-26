@@ -62,29 +62,6 @@ project-root/
 
 ---
 
-## Getting Started
-
-### Clone the Repository
-
-```bash
-git clone https://github.com/your-username/your-repository-name.git
-cd your-repository-name
-```
-
-### Build the Project
-
-```bash
-mvn clean install
-```
-
-### Run with Docker
-
-```bash
-docker-compose up --build
-```
-
----
-
 ## API Endpoints
 
 ### Product Service
