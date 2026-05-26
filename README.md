@@ -70,7 +70,7 @@ project-root/
 | ------ | ------------------ | ---------------- |
 | POST   | /api/users         | Create a user    |
 | PUT    | /api/users/{id}    | Update a user    |
-| GET    | /api/users/{id}    | Get a by id user |
+| GET    | /api/users/{id}    | Get a user by id |
 | GET    | /api/users         | Get users        |
 
 ### Product Service
